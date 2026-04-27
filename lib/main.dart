@@ -5,6 +5,7 @@ import 'screens/auth_screen.dart';
 // import 'screens/dashboard_screen.dart'; // We'll create this in Step 5
 import 'firebase_options.dart'; // <--- 1. Import the generated file
 import 'screens/auth_screen.dart';
+import 'utils/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,6 +14,8 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  await NotificationService.initialize();
 
   runApp(const MyApp());
 }
