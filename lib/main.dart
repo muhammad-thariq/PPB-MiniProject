@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'screens/auth_screen.dart';
-// import 'screens/dashboard_screen.dart'; // We'll create this in Step 5
 import 'firebase_options.dart'; // <--- 1. Import the generated file
 import 'screens/auth_screen.dart';
 import 'utils/notification_service.dart';
+import 'screens/dashboard_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -44,23 +44,7 @@ class MyApp extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasData) {
-            // Temporary testing screen
-            return Scaffold(
-              body: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text('✅ Logged In Successfully!', style: TextStyle(fontSize: 20)),
-                    const SizedBox(height: 20),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent),
-                      onPressed: () => FirebaseAuth.instance.signOut(),
-                      child: const Text('Test Logout', style: TextStyle(color: Colors.white)),
-                    ),
-                  ],
-                ),
-              ),
-            );
+            return const DashboardScreen();
           }
           return const AuthScreen();
         },
